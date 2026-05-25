@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MagicSearch - Search</title>
+    <link rel="stylesheet" href="../css/search_results.css">
+</head>
+
+<body>
+
+<div class="hero-bg"></div>
+
+<header>
+    <div class="header-left">
+        <div class="logo" onclick="goHome()">MagicSearch</div>
+
+        <nav class="main-nav">
+            <a href="../pages/deck.html">Decks</a>
+            <a href="../pages/favorites.html">Favorites</a>
+            <a href="../pages/formats.html">Formats</a>
+            <a href="../pages/search_results.html" class="active">Search</a>
+        </nav>
+    </div>
+
+    <div class="header-right">
+        <!-- header.js remplit ici -->
+    </div>
+</header>
+
+<section class="search-hero">
+    <h1>Search Magic Cards</h1>
+    <p>Find your perfect cards across the entire Multiverse</p>
+
+    <div class="search-box">
+        <input type="text" id="search-input" placeholder="Search for cards by name, type, or effect...">
+        
+        <div class="nb-cards-wrapper">
+            <span class="nb-label">Number</span>
+            <div class="nb-controls">
+                <div class="arrow-up">▲</div>
+                <input type="number" id="nb-cartes" value="20" min="1" max="100">
+                <div class="arrow-down">▼</div>
+            </div>
+        </div>
+
+        <button class="search-btn" onclick="handleSearch()">
+            Search
+        </button>
+    </div>
+
+    <button class="advanced-btn" onclick="toggleAdvanced()">
+        <span>Advanced Filters</span>
+        <span class="arrow">▼</span>
+    </button>
+</section>
+
+<section class="advanced-section" id="advanced-options">
+    <div class="advanced-container">
+        <div class="advanced-header">
+            <h3>Advanced Filters</h3>
+            <button class="reset-filters-btn" onclick="resetFilters()">
+                <span class="reset-icon">↻</span>
+                Reset Filters
+            </button>
+        </div>
+        
+        <div class="filters-grid">
+            <div class="param-group">
+                <div class="param-title" onclick="toggleParam('types')">
+                    <span>Card Types</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="param-values types-container"></div>
+            </div>
+
+            <div class="param-group">
+                <div class="param-title" onclick="toggleParam('subtypes')">
+                    <span>Subtypes</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="param-values subtypes-container">
+                    <p style="color: #888; text-align: center; padding: 1rem; font-size: 0.9rem;">
+                        Select one or more card types first
+                    </p>
+                </div>
+            </div>
+
+            <div class="param-group">
+                <div class="param-title" onclick="toggleParam('supertypes')">
+                    <span>Supertypes</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="param-values supertypes-container"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<main>
+    <div class="results-wrapper">
+        <div id="results" class="cards-grid"></div>
+    </div>
+</main>
+
+<footer>
+    © 2025 Groupe 3 Projet Info 2A ✨
+</footer>
+
+<script src="../jscript/config.js"></script>
+<script src="../jscript/header.js"></script>
+<script src="../jscript/search_results.js"></script>
+
+</body>
+</html>

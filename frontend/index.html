@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MagicSearch - Explore & Build</title>
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+  <div class="hero-bg"></div>
+
+  <header>
+    <div class="header-left">
+      <div class="logo" onclick="window.location.href='index.html'">MagicSearch</div>
+      <nav class="main-nav">
+        <a href="pages/deck.html">Decks</a>
+        <a href="pages/favorites.html">Favorites</a>
+        <a href="pages/formats.html">Formats</a>
+        <a href="pages/search_results.html">Search</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <!-- Content replaced dynamically by header.js -->
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Explore & Build Your Magic Collection</h1>
+    <p>Discover thousands of cards, organize your decks, and explore competitive formats</p>
+
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="Search for cards by name, type, or ability..." />
+      <button onclick="handleSearch()">Search</button>
+    </div>
+
+    <nav class="advanced-nav">
+      <a href="pages/search_results.html">Advanced Search with Filters</a>
+    </nav>
+  </section>
+
+  <section class="info-section">
+    <h2>What is Magic: The Gathering?</h2>
+    <p>
+      Magic: The Gathering is the world's most iconic strategy card game. A mix of fantasy, 
+      tactical depth, and infinite creativity. Build decks, summon creatures, cast spells, 
+      and compete against other players across the Multiverse.
+    </p>
+
+    <h2>Explore Our Features</h2>
+    <p>
+      <strong>Search:</strong> Find any card from Magic's vast library with our advanced search engine. 
+      Filter by type, subtype or supertype to discover exactly what you need.
+    </p>
+    <p>
+      <strong>Decks:</strong> Build and manage your own decks. Create custom lists, generate random 
+      decks for inspiration, or organize your strategies by format.
+    </p>
+    <p>
+      <strong>Favorites:</strong> Save the cards you love and access them anytime. Perfect for 
+      keeping track of combo pieces or cards you want to remember.
+    </p>
+    <p>
+      <strong>Formats:</strong> Learn about different competitive formats like Standard, Modern, 
+      Commander, and more. Understand the rules and card restrictions for each.
+    </p>
+
+    <h2>Start Building</h2>
+    <p>
+      Search for cards, create your first deck, and explore the endless possibilities. 
+      Whether you're new to Magic or a seasoned player, MagicSearch has the tools you need.
+    </p>
+  </section>
+
+  <footer>
+    © 2025 Group 3 - Info 2A Project ✨
+  </footer>
+
+  <!-- Scripts -->
+  <script src="jscript/config.js"></script>
+  <script src="jscript/header.js"></script>
+  <script src="jscript/index.js"></script>
+</body>
+</html>

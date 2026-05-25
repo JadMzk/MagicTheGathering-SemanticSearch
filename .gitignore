@@ -1,0 +1,7 @@
+data/
+.env
+__pycache__/
+nano.51381.save
+frontend/jscript/config.js
+logs/
+.coverage

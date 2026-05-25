@@ -1,0 +1,46 @@
+@startuml
+' à coller ici pour visualiser : https://www.plantuml.com/plantuml/uml/SyfFKj2rKt3CoKnELR1Io4ZDoSa70000
+' doc : https://plantuml.com/fr/use-case-diagram
+
+
+top to bottom direction
+
+:admin: as admin
+player <|-- admin
+user <|-- player
+ 
+package Authentification {
+  usecase "Register"        as inscription
+  usecase "Log_in"          as authentification
+  usecase "Disconnect"      as quitter
+}
+
+package Database{
+  usecase "Add_card" as ajout_carte
+  usecase "Remove_card" as retrait_carte
+}
+
+package Interface{
+  usecase "Create_deck"          as creation_deck
+  usecase "Save_deck"            as save_deck
+  usecase "Add_favorite_card"    as ajout_fav 
+  usecase "Remove_favorite_card" as retrait_fav
+  usecase "Search_card"          as recherche_card
+  usecase "Game_rules"           as game_rules
+}
+
+
+player --> creation_deck
+player --> save_deck
+player --> ajout_fav
+player --> retrait_fav
+
+user --> inscription
+user --> authentification
+user --> quitter
+user --> recherche_card
+user --> game_rules
+
+admin --> ajout_carte
+admin --> retrait_carte
+@enduml

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MagicSearch - Decks</title>
+  <link rel="stylesheet" href="../css/deck.css">
+</head>
+<body>
+  <div class="hero-bg"></div>
+
+  <header>
+    <div class="header-left">
+      <div class="logo" onclick="window.location.href='../index.html'">MagicSearch</div>
+      <nav class="main-nav">
+        <a href="../pages/deck.html">Decks</a>
+        <a href="../pages/favorites.html">Favorites</a>
+        <a href="../pages/formats.html">Formats</a>
+        <a href="../pages/search_results.html">Search</a>
+      </nav>
+    </div>
+    <div class="header-right"></div>
+  </header>
+
+  <main>
+    <div class="deck-section">
+      <h1>My Decks</h1>
+
+      <!-- deck list -->
+      <div class="cards-container"></div>
+
+      <div class="action-buttons">
+        <button id="create-deck-button" class="create-deck-button">Create a new deck</button>
+        <button id="random-deck-button" class="random-deck-button">Generate a random deck</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- RANDOM DECK POPUP -->
+  <div id="random-popup" class="popup hidden">
+    <div class="popup-content">
+      <h2>Generate Random Deck</h2>
+
+      <label>Format ID</label>
+      <input type="number" id="random-format" value="1">
+
+      <label>Deck Name</label>
+      <input type="text" id="random-name" placeholder="Random Deck">
+
+      <label>Max Sample Size</label>
+      <input type="number" id="random-size" value="500">
+
+      <label>Source</label>
+      <select id="random-source">
+        <option value="global">Global</option>
+        <option value="favorites">Favorites</option>
+      </select>
+
+      <div class="popup-buttons">
+        <button id="confirm-random" class="create-deck-button">Generate</button>
+        <button id="close-popup" class="random-deck-button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CREATE DECK POPUP -->
+  <div id="create-popup" class="popup hidden">
+    <div class="popup-content">
+      <h2>Create Deck</h2>
+
+      <label>Deck Name</label>
+      <input type="text" id="create-name" placeholder="Deck Name">
+
+      <label>Format ID</label>
+      <input type="number" id="create-format" value="1">
+
+      <label>Initial Card IDs (comma separated)</label>
+      <input type="text" id="create-cards" placeholder="1, 5, 7, 8, 9">
+
+      <div class="popup-buttons">
+        <button id="confirm-create" class="create-deck-button">Create</button>
+        <button id="close-create" class="random-deck-button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD CARD POPUP -->
+  <div id="add-card-popup" class="popup hidden">
+    <div class="popup-content">
+      <h2>Add Card to Deck</h2>
+
+      <label>Card ID</label>
+      <input type="number" id="add-card-id" placeholder="Enter Card ID">
+
+      <label>Quantity</label>
+      <input type="number" id="add-card-qty" value="1" min="1">
+
+      <div class="popup-buttons">
+        <button id="confirm-add-card" class="create-deck-button">Add</button>
+        <button id="close-add-card" class="random-deck-button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REMOVE CARD POPUP -->
+  <div id="remove-card-popup" class="popup hidden">
+    <div class="popup-content">
+      <h2>Remove Card from Deck</h2>
+
+      <label>Quantity to Remove</label>
+      <input type="number" id="remove-card-qty" value="1" min="1">
+
+      <div class="popup-buttons">
+        <button id="confirm-remove-card" class="create-deck-button">Remove</button>
+        <button id="close-remove-card" class="random-deck-button">Cancel</button>
+      </div>
+    </div>
+  </div>
+  <footer>
+    © 2025 Groupe 3 Projet Info 2A ✨
+  </footer>
+  <script src="../jscript/config.js"></script>
+  <script src="../jscript/header.js"></script>
+  <script src="../jscript/deck.js"></script>
+</body>
+</html>

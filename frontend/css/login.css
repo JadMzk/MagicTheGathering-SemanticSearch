@@ -1,0 +1,172 @@
+/* Reset et font */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
+  background: none;
+  color: #fff;
+}
+
+/* Hero background */
+.hero-bg {
+  position: fixed;
+  inset: 0;
+  background: url('../images/login.jpg') center/cover no-repeat;
+  z-index: -1;
+}
+
+/* Header commun */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 10;
+  background: rgba(20, 20, 20, 0.7);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+nav.main-nav a {
+  color: #ccc;
+  text-decoration: none;
+  margin-right: 1rem;
+  transition: color 0.3s;
+}
+
+nav.main-nav a:hover {
+  color: #00aaff;
+}
+
+.header-right {
+  display: flex;
+  gap: 1rem;
+}
+
+/* Boutons */
+.btn {
+  padding: 0.5rem 1rem;
+  border: 2px solid #00aaff;
+  background: transparent;
+  color: #00aaff;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: #00aaff;
+  color: #fff;
+}
+
+/* Formulaire centré */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+  z-index: 1;
+  position: relative;
+}
+
+.form-box {
+  background: rgba(0, 0, 0, 0.7);
+  padding: 2rem 3rem;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+  width: 100%;
+  max-width: 400px;
+}
+
+.form-box h1 {
+  margin-bottom: 1rem;
+}
+
+.form-box form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-box input {
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  border: 1px solid #00aaff;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  outline: none;
+  font-size: 1rem;
+  transition: border 0.3s ease;
+}
+
+.form-box input:focus {
+  border-color: #00ff99;
+}
+
+/* Bouton register bleu */
+.form-box button {
+  padding: 0.8rem 1rem;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #00aaff, #0077ff);
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.form-box button:hover {
+  background: linear-gradient(135deg, #0077ff, #00aaff);
+}
+
+/* Texte sous formulaire */
+.form-box p {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+/* Hyperlien blanc entre login et register */
+.form-box p a {
+  color: #fff !important; /* force la couleur blanche */
+  text-decoration: underline;
+}
+
+.form-box p a:hover {
+  color: #00ff99 !important;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #fff;
+  cursor: pointer; /* <-- ajouté */
+}
+
+.logo:hover {
+  color: #00aaff;
+  transition: color 0.3s ease;
+}

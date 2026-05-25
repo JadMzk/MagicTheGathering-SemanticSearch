@@ -1,0 +1,11 @@
+uvicorn[standard]
+fastapi[standard]
+requests
+sqlalchemy
+dotenv
+psycopg2
+pydantic
+pgvector
+pytest
+pytest-cov
+bcrypt

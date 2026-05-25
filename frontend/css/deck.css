@@ -1,0 +1,710 @@
+/* ------------------------------------------------------ */
+/*                       RESET                             */
+/* ------------------------------------------------------ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+/* ------------------------------------------------------ */
+/*                    BACKGROUND                          */
+/* ------------------------------------------------------ */
+.hero-bg {
+    position: fixed;
+    inset: 0;
+    background: url('../images/deck.jpg') center/cover no-repeat;
+    filter: brightness(60%) blur(1.5px);
+    z-index: -1;
+}
+
+/* ------------------------------------------------------ */
+/*                       HEADER                             */
+/* ------------------------------------------------------ */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 0.8rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0,0,0,0.25);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    z-index: 100;
+}
+
+.logo {
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    cursor: pointer;
+    background: linear-gradient(120deg, #7ecbff, #00aaff, #e8f7ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 12px rgba(0,170,255,0.4);
+    transition: 0.3s ease;
+}
+
+.logo:hover {
+    letter-spacing: 2px;
+    text-shadow: 0 0 18px #00aaff;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.main-nav {
+    display: flex;
+    gap: 1.7rem;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: #e7e7e7;
+    font-weight: 500;
+    padding: 0.3rem 0;
+    position: relative;
+    transition: 0.3s ease;
+}
+
+.main-nav a.active {
+    color: #00c6ff;
+}
+
+.main-nav a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background: #00c6ff;
+    transition: 0.3s ease;
+}
+
+.main-nav a.active::after {
+    width: 100%;
+}
+
+.main-nav a:hover {
+    color: #00c6ff;
+}
+
+.main-nav a:hover::after {
+    width: 100%;
+}
+
+.header-right {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn {
+    padding: 0.45rem 1.2rem;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.1);
+    color: #ffffff;
+    backdrop-filter: blur(8px);
+    transition: 0.3s ease;
+}
+
+.btn:hover {
+    background: rgba(0, 190, 255, 0.4);
+    border-color: #00c6ff;
+    box-shadow: 0 0 10px #00c6ff;
+}
+
+/* ------------------------------------------------------ */
+/*                     DECK SECTION                        */
+/* ------------------------------------------------------ */
+.deck-section {
+    margin-top: 120px;
+    text-align: center;
+    padding: 2rem 1rem 4rem 1rem;
+}
+
+.deck-section h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+    background: linear-gradient(120deg, #7ecbff, #00aaff, #e8f7ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(0, 170, 255, 0.8);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8));
+}
+
+/* ------------------------------------------------------ */
+/*                     DECK LIST                             */
+/* ------------------------------------------------------ */
+.cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 28px;
+    padding-bottom: 2.5rem;
+}
+
+.deck-card {
+    width: 280px;
+    padding: 20px;
+    border-radius: 16px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid rgba(0, 198, 255, 0.3);
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.deck-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 170, 255, 0.4);
+    border-color: #00c6ff;
+}
+
+.deck-card h3 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    color: #ffffff;
+}
+
+.deck-card .deck-info {
+    font-size: 1.1rem;
+    color: #00c6ff;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.deck-card .deck-format {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 500;
+}
+
+/* ------------------------------------------------------ */
+/*                  DECK DETAIL HEADER                    */
+/* ------------------------------------------------------ */
+.deck-detail-header {
+    margin-bottom: 3rem;
+}
+
+.back-btn {
+    padding: 0.5rem 1.2rem;
+    border-radius: 30px;
+    cursor: pointer;
+    border: none;
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    font-weight: 600;
+    color: white;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+}
+
+.back-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: #00c6ff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(0, 198, 255, 0.3);
+}
+
+.deck-title-container {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+}
+
+.deck-detail-title {
+    font-size: 2.8rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(120deg, #7ecbff, #00aaff, #e8f7ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(0, 170, 255, 0.8);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8));
+}
+
+.deck-detail-info {
+    font-size: 1.2rem;
+    color: #00c6ff;
+    font-weight: 600;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+    margin-bottom: 1rem;
+}
+
+.add-card-btn {
+    padding: 0.8rem 2rem;
+    border-radius: 30px;
+    border: none;
+    background: linear-gradient(135deg, #009dff, #00c6ff);
+    color: white;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 170, 255, 0.3);
+}
+
+.add-card-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(0, 170, 255, 0.5);
+}
+
+/* ------------------------------------------------------ */
+/*                   ACTION BUTTONS                       */
+/* ------------------------------------------------------ */
+.action-buttons {
+    margin-top: 50px;
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.create-deck-button, .random-deck-button {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.9rem 2rem;
+    border-radius: 40px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.create-deck-button {
+    background: linear-gradient(135deg, #009dff, #00c6ff);
+    color: white;
+    box-shadow: 0 4px 15px rgba(0, 170, 255, 0.3);
+}
+
+.create-deck-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(0, 170, 255, 0.5);
+}
+
+.random-deck-button {
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: white;
+}
+
+.random-deck-button:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: #00c6ff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 198, 255, 0.3);
+}
+
+/* ------------------------------------------------------ */
+/*                     CARD GRID                          */
+/* ------------------------------------------------------ */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 1rem;
+}
+
+.card-container {
+    position: relative;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid rgba(0, 198, 255, 0.3);
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+}
+
+.card-container:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 170, 255, 0.4);
+    border-color: #00c6ff;
+}
+
+.card-container img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    transition: 0.3s ease;
+}
+
+.card-container:hover img {
+    filter: brightness(1.1);
+}
+
+/* ------------------------------------------------------ */
+/*                    CARD CONTROLS                       */
+/* ------------------------------------------------------ */
+.card-info {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.85);
+    padding: 0.4rem 0.8rem;
+    border-radius: 15px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #00c6ff;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(8px);
+}
+
+.card-container:hover .card-info {
+    opacity: 1;
+}
+
+.card-controls {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.5rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.card-container:hover .card-controls {
+    opacity: 1;
+}
+
+.card-control-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    font-size: 1.3rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.remove-btn {
+    background: rgba(255, 80, 80, 0.9);
+    color: white;
+}
+
+.remove-btn:hover {
+    background: rgba(255, 50, 50, 1);
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(255, 50, 50, 0.5);
+}
+
+.add-btn {
+    background: rgba(0, 198, 255, 0.9);
+    color: white;
+}
+
+.add-btn:hover {
+    background: rgba(0, 198, 255, 1);
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(0, 198, 255, 0.5);
+}
+
+/* ------------------------------------------------------ */
+/*                        HEART                           */
+/* ------------------------------------------------------ */
+.heart {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.6);
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 50%;
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+    z-index: 10;
+    opacity: 0;
+}
+
+.card-container:hover .heart {
+    opacity: 1;
+}
+
+.heart:hover {
+    transform: scale(1.15);
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.heart.active {
+    color: #ff6b6b;
+    text-shadow: 0 0 10px #ff6b6b;
+    opacity: 1;
+}
+
+/* ------------------------------------------------------ */
+/*                       POPUP                            */
+/* ------------------------------------------------------ */
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+}
+
+.hidden {
+    display: none;
+}
+
+.popup-content {
+    position: relative;
+    background: rgba(15, 15, 25, 0.95);
+    border: 2px solid rgba(0, 198, 255, 0.3);
+    backdrop-filter: blur(20px);
+    padding: 2.5rem;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.popup-content h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #00c6ff;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.popup-content label {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #e7e7e7;
+    margin-bottom: 0.5rem;
+}
+
+.popup-content input, .popup-content select {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+.popup-content input:focus, .popup-content select:focus {
+    border-color: #00c6ff;
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 15px rgba(0, 198, 255, 0.2);
+}
+
+.popup-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.popup-buttons button {
+    flex: 1;
+    padding: 0.9rem 1.5rem;
+    border-radius: 30px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+/* ------------------------------------------------------ */
+/*                       CARD ID                          */
+/* ------------------------------------------------------ */
+.card-id {
+    padding: 0.5rem;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.5);
+    background: rgba(0, 0, 0, 0.3);
+    border-top: 1px solid rgba(0, 198, 255, 0.2);
+}
+
+/* ------------------------------------------------------ */
+/*                    PAGINATION                          */
+/* ------------------------------------------------------ */
+.pagination-controls {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2rem 0;
+    margin-top: 1rem;
+}
+
+.pagination-btn {
+    padding: 0.7rem 1.5rem;
+    background: rgba(0, 198, 255, 0.2);
+    border: 2px solid rgba(0, 198, 255, 0.4);
+    color: #00c6ff;
+    cursor: pointer;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background: rgba(0, 198, 255, 0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 198, 255, 0.3);
+}
+
+.pagination-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.pagination-info {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 1rem;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+    padding: 0 0.5rem;
+}
+
+/* ------------------------------------------------------ */
+/*                       FOOTER                             */
+/* ------------------------------------------------------ */
+footer {
+    text-align: center;
+    padding: 0.8rem;
+    background: rgba(0,0,0,0.4);
+    font-size: 0.75rem;
+    color: #888888;
+}
+
+/* ------------------------------------------------------ */
+/*                       RESPONSIVE                       */
+/* ------------------------------------------------------ */
+@media (max-width: 1200px) {
+    .cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .cards-container { gap: 18px; }
+    .deck-card { width: 240px; }
+    .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .deck-detail-title {
+        font-size: 2.2rem;
+    }
+    .pagination-btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.85rem;
+    }
+    .pagination-info {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .deck-card { width: 90%; }
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+    .action-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    .create-deck-button, .random-deck-button {
+        width: 100%;
+        max-width: 300px;
+    }
+    .deck-detail-title {
+        font-size: 1.8rem;
+    }
+    .deck-detail-header {
+        align-items: center;
+    }
+    .pagination-controls {
+        gap: 1rem;
+    }
+    .pagination-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+    }
+    .pagination-info {
+        font-size: 0.85rem;
+    }
+}
